@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jordan Health Solution - Magonjwa ya Kiume</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .disease-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .disease-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .disease-card:hover::before {
+            left: 100%;
+        }
+        
+        .disease-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .disease-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        
+        .disease-card:hover .disease-image {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .disease-title {
+            color: #2d3748;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .disease-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .disease-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .back-button {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 1rem auto;
+                display: inline-flex;
+            }
+            
+            .page-header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .disease-grid {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+                gap: 1.5rem;
+            }
+            
+            .disease-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Rudi Nyumbani
+    </a>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>CHAGUA UGONJWA ULIONAO HAPO CHINI</h1>
+        <p>Karibu sana ni wajibu wetu Kukuhudumia. Angalia ugonjwa unaohitaji kuutibu au kuuzuia, kisha usome kwa makini na utupigie ili upate suluhisho leo.</p>
+    </div>
+
+    <!-- Disease Grid -->
+    <div class="disease-grid">
+        <div class="disease-card" onclick="window.location.href='Impotence.html'">
+            <img src="Impotence.jpg" alt="Upungufu wa Nguvu za Kiume" class="disease-image">
+            <h3 class="disease-title">Upungufu wa Nguvu za Kiume</h3>
+            <a href="Impotence.html" class="disease-link">Fahamu Zaidi</a>
+        </div>
+
+        <div class="disease-card" onclick="window.location.href='Tezi.html'">
+            <img src="Tezi dume.jpg" alt="Tezi Dume" class="disease-image">
+            <h3 class="disease-title">Tezi Dume</h3>
+            <a href="Tezi.html" class="disease-link">Fahamu Zaidi</a>
+        </div>
+
+        <div class="disease-card" onclick="window.location.href='Bawasiri.html'">
+            <img src="Bawasiri.jpg" alt="Bawasiri" class="disease-image">
+            <h3 class="disease-title">Bawasiri</h3>
+            <a href="Bawasiri.html" class="disease-link">Fahamu Zaidi</a>
+        </div>
+
+        <div class="disease-card" onclick="window.location.href='Ngiri.html'">
+            <img src="Ngiri.jpg" alt="Ngiri" class="disease-image">
+            <h3 class="disease-title">Ngiri</h3>
+            <a href="Ngiri.html" class="disease-link">Fahamu Zaidi</a>
+        </div>
+
+        <div class="disease-card" onclick="window.location.href='Ulcers.html'">
+            <img src="Ulcers.jpg" alt="Vidonda vya Tumbo" class="disease-image">
+            <h3 class="disease-title">Vidonda vya Tumbo</h3>
+            <a href="Ulcers.html" class="disease-link">Fahamu Zaidi</a>
+        </div>
+
+        <div class="disease-card" onclick="window.location.href='Diabetes.html'">
+            <img src="Diabetes.jpg" alt="Kisukari" class="disease-image">
+            <h3 class="disease-title">Kisukari</h3>
+            <a href="Diabetes.html" class="disease-link">Fahamu Zaidi</a>
+        </div>
+
+        <div class="disease-card" onclick="window.location.href='Presha.html'">
+            <img src="Presha.jpg" alt="Presha" class="disease-image">
+            <h3 class="disease-title">Presha</h3>
+            <a href="Presha.html" class="disease-link">Fahamu Zaidi</a>
+        </div>
+
+        <div class="disease-card" onclick="window.location.href='form.html'">
+            <img src="Others.png" alt="Je una Magonjwa Mengine?" class="disease-image">
+            <h3 class="disease-title">Je Una Magonjwa Mengine?</h3>
+            <a href="form.html" class="disease-link">Jaza Taarifa Zako</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h1>JORDAN HEALTH SOLUTION</h1>
+            
+            <p>Tunatoa elimu ya Afya na tiba kwa kutumia chakula lishe kwa kushirikiana na wabia wetu<br>
+            kutoka marekani.<br>Tupigie tutakuhudumia wakati wowote ule na Ujikinge na upone kabisa.</p>
+
+            <div class="contact-section">
+                <h2>Contact</h2>
+                <div class="contact-info">
+                    <a href="tel:+255687770155">
+                        <i class="fas fa-phone"></i> +255 687 770 155
+                    </a>
+                    <a href="mailto:josephnyalusi73@gmail.com">
+                        <i class="fas fa-envelope"></i> josephnyalusi73@gmail.com
+                    </a>
+                </div>
+                
+                <div class="location-info">
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dodoma - Majengo Sokoni</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dar-es-Salaam</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Butembo - DRC Congo</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 Jordan Health. All Rights Reserved.</p>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/jordan_health_solution" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/+255687770155" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.facebook.com/Jordan_health_solution" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="Script.js"></script>
+</body>
+</html> 

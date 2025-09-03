@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asante Sana | Jordan Health Solution</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .thank-you-hero {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thank-you-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .thank-you-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .thank-you-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .thank-you-hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: #28a745;
+            margin-bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .thank-you-section {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .thank-you-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #28a745;
+        }
+
+        .message-card h2 {
+            color: #28a745;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .message-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .next-steps h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .next-steps ul {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .next-steps li {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .thank-you-hero h1 {
+                font-size: 2rem;
+            }
+
+            .thank-you-hero p {
+                font-size: 1.1rem;
+            }
+
+            .message-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .action-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="main-heading">JORDAN HEALTH SOLUTION</h1>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="thank-you-hero">
+        <div class="thank-you-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Asante Sana!</h1>
+            <p>Ujumbe wako umewasilishwa kwa mafanikio. Tutakuhudumia kwa haraka iwezekanavyo.</p>
+        </div>
+    </section>
+
+    <section class="thank-you-section">
+        <div class="thank-you-container">
+            <div class="message-card">
+                <h2><i class="fas fa-heart" style="margin-right: 1rem;"></i>Ujumbe Wako Umewasilishwa</h2>
+                <p>Asante kwa kuwasiliana nasi! Tunahitaji muda kidogo kuchambua ujumbe wako na kukupa majibu sahihi na msaada unaohitaji.</p>
+                <p>Tunaahidi kukuhudumia kwa uangalifu na kwa haraka iwezekanavyo. Afya yako ni muhimu kwetu!</p>
+            </div>
+
+            <div class="next-steps">
+                <h3><i class="fas fa-clock" style="margin-right: 1rem;"></i>Kile Tutakachofanya Baadae</h3>
+                <ul>
+                    <li><strong>Muda wa Majibu:</strong> Tutakujibu ndani ya masaa 24</li>
+                    <li><strong>Ushauri wa Afya:</strong> Tutakupa ushauri wa kitaalamu na suluhisho</li>
+                    <li><strong>Ufuatiliaji:</strong> Tutakufuatilia hadi upone kabisa</li>
+                    <li><strong>Msaada wa Ziada:</strong> Tutakupa msaada wowote unaohitaji</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <a href="index.html" class="action-btn primary-btn">
+                    <i class="fas fa-home"></i>
+                    Rudi Nyumbani
+                </a>
+                <a href="Contact.html" class="action-btn secondary-btn">
+                    <i class="fas fa-phone"></i>
+                    Wasiliana Nasi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h1>JORDAN HEALTH SOLUTION</h1>
+            
+            <p>Tunatoa elimu ya Afya na tiba kwa kutumia chakula lishe kwa kushirikiana na wabia wetu<br>
+            kutoka marekani.<br>Tupigie tutakuhudumia wakati wowote ule na Ujikinge na upone kabisa.</p>
+
+            <div class="contact-section">
+                <h2>Contact</h2>
+                <div class="contact-info">
+                    <a href="tel:+255687770155">
+                        <i class="fas fa-phone"></i> +255 687 770 155
+                    </a>
+                    <a href="mailto:josephnyalusi73@gmail.com">
+                        <i class="fas fa-envelope"></i> josephnyalusi73@gmail.com
+                    </a>
+                </div>
+                
+                <div class="location-info">
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dodoma - Majengo Sokoni</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dar-es-Salaam</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Butembo - DRC Congo</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 Jordan Health. All Rights Reserved.</p>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/jordan_health_solution" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/+255687770155" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.facebook.com/Jordan_health_solution" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="Script.js"></script>
+</body>
+</html> 

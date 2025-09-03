@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wasiliana Nasi | Jordan Health Solution</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            animation: fadeInUp 0.8s ease-in-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-card h2 {
+            color: #667eea;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .form-card h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        }
+        
+        .contact-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+        }
+        
+        .contact-info-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .contact-info-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .back-home {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .back-home a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .back-home a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .back-button {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 1rem auto;
+                display: inline-flex;
+            }
+            
+            .page-header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .form-container {
+                padding: 0 1rem;
+            }
+            
+            .form-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .contact-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Rudi Nyumbani
+    </a>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Wasiliana Nasi</h1>
+        <p>Tafadhali jaza fomu hii ili kuwasiliana nasi au tumia mawasiliano ya moja kwa moja</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="form-container">
+        <!-- Contact Form -->
+        <div class="form-card">
+            <h2><i class="fas fa-envelope" style="margin-right: 1rem;"></i>Fomu ya Mawasiliano</h2>
+            
+            <form action="https://formsubmit.co/josephnyalusi73@gmail.com" method="POST">
+                <!-- Honeypot - kuzuia spam -->
+                <input type="text" name="_honey" style="display:none">
+                <!-- Disable captcha ya FormSubmit -->
+                <input type="hidden" name="_captcha" value="false">
+                <!-- Redirect baada ya kutuma -->
+                <input type="hidden" name="_next" value="https://r13pha.github.io/JordanHealth/Asante.html">
+
+                <div class="form-group">
+                    <label for="name">Jina Lako Kamili:</label>
+                    <input type="text" id="name" name="name" placeholder="Jina lako" required>
+                </div>
+                 
+                <div class="form-group">
+                    <label for="email">Anwani ya Barua Pepe:</label>
+                    <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Namba yako ya Simu:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="071234567" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Ujumbe Wako:</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Andika ujumbe wako..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i>
+                    Tuma Ujumbe
+                </button>
+            </form>
+        </div>
+
+        <!-- Direct Contact -->
+        <div class="contact-card">
+            <h3><i class="fas fa-phone" style="margin-right: 1rem;"></i>Mawasiliano ya Moja kwa Moja</h3>
+            
+            <div class="contact-info-item">
+                <i class="fas fa-phone"></i>
+                <a href="tel:+255687770155">+255 687 770 155</a>
+            </div>
+            
+            <div class="contact-info-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:josephnyalusi73@gmail.com">josephnyalusi73@gmail.com</a>
+            </div>
+            
+            <div class="contact-info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span><strong>Dodoma - Majengo Sokoni</strong></span>
+            </div>
+            
+            <div class="contact-info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span><strong>Dar-es-Salaam</strong></span>
+            </div>
+            
+            <div class="contact-info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span><strong>Butembo - DRC Congo</strong></span>
+            </div>
+        </div>
+
+        <!-- Back Home Button -->
+        <div class="back-home">
+            <a href="index.html">
+                <i class="fas fa-home"></i>
+                Rudi Nyumbani
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h1>JORDAN HEALTH SOLUTION</h1>
+            
+            <p>Tunatoa elimu ya Afya na tiba kwa kutumia chakula lishe kwa kushirikiana na wabia wetu<br>
+            kutoka marekani.<br>Tupigie tutakuhudumia wakati wowote ule na Ujikinge na upone kabisa.</p>
+
+            <div class="contact-section">
+                <h2>Contact</h2>
+                <div class="contact-info">
+                    <a href="tel:+255687770155">
+                        <i class="fas fa-phone"></i> +255 687 770 155
+                    </a>
+                    <a href="mailto:josephnyalusi73@gmail.com">
+                        <i class="fas fa-envelope"></i> josephnyalusi73@gmail.com
+                    </a>
+                </div>
+                
+                <div class="location-info">
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dodoma - Majengo Sokoni</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dar-es-Salaam</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Butembo - DRC Congo</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 Jordan Health. All Rights Reserved.</p>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/jordan_health_solution" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/+255687770155" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.facebook.com/Jordan_health_solution" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="Script.js"></script>
+</body>
+</html> 

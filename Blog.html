@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Jordan Health Solution</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Blog Page Specific Styles */
+        .blog-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .blog-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .blog-hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .blog-section {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .blog-post {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .blog-post img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .blog-post:hover img {
+            transform: scale(1.05);
+            border-color: #764ba2;
+        }
+
+        .blog-content h2 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .blog-content p {
+            font-size: 1rem;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .read-more:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-home {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .back-home a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .back-home a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(79, 172, 254, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .blog-hero h1 {
+                font-size: 2rem;
+            }
+
+            .blog-hero p {
+                font-size: 1.1rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .blog-post {
+                padding: 1.5rem;
+            }
+
+            .blog-post img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="main-heading">JORDAN HEALTH SOLUTION</h1>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="blog-hero">
+        <h1>Blog ya Afya na Lishe</h1>
+        <p><em>Blog ya afya ni jukwaa la elimu kuhusu ustawi wa mwili, akili, na maisha kwa ujumla, ikitoa maarifa kuhusu lishe bora, mazoezi, usafi, afya ya akili, na mbinu za kudhibiti msongo wa mawazo. Wasomaji hujifunza jinsi ya kuboresha afya zao kwa njia rahisi na zinazoweza kutekelezwa katika maisha yao ya kila siku.</em></p>
+    </section>
+
+  <div class="blog-container">
+   <div class="blog-post">
+    <img src="Maji.png" alt="Umuhimu wa Maji" style="width: 250px;height: 250px;border-radius: 50%;object-fit: cover;">
+    <h2>Umuhimu wa Maji kwa Afya</h2>
+    <p>Maji ni uhai! Mwili wa binadamu unategemea maji kwa kazi zake zote muhimu,kuanzia usagaji wa chakula, kuimarisha kinga,<br> hadi kudumisha afya ya ngozi...</p>
+    <a href="https://www.ulyclinic.com/faida-za-vyakula/maji" class="read-more" target="_blank">Soma Zaidi</a>
+</div>
+
+  <div class="blog-post">
+    <img src="Stress.png" alt="Njia za Kuepuka Msongo wa Mawazo">
+    <div class="blog-content">
+    <h2>Njia za Kuepuka Msongo wa Mawazo</h2>
+    <p>Msongo wa mawazo unaweza kuathiri afya ya mwili na akili. Njia bora za kuudhibiti ni kufanya mazoezi, kula lishe bora, kupumzika vya kutosha,<br> na kujifunza mbinu za kutuliza akili kama kutafakari na kupumua kwa kina...</p>
+    <a href="https://afyatechtz.com/msongo-wa-mawazo-madhara-na-namna-ya-kuudhibiti-kuboresha-afya-yako" class="read-more" target="_blank">Soma Zaidi</a>
+</div>
+</div>
+
+    <div class="blog-post">
+    <img src="Male.png" alt="Vyakula vya Kuongeza Nguvu za Kiume">
+    <div class="blog-content">
+        <h2>Vyakula vya Kuongeza Nguvu za Kiume</h2>
+        <p>Upungufu wa nguvu za kiume unaweza kusababishwa na lishe duni, msongo wa mawazo, au matatizo ya kiafya. Hapa kuna vyakula<br>vinavyosaidia kuongeza nguvu:</p>
+      
+        <a href="https://swahiliforums.com/orodha-ya-vyakula-vya-kuongeza-nguvu-za-kiume-kwa-haraka/" class="read-more">Soma Zaidi</a>
+    </div>
+</div>
+
+    <div class="blog-post">
+    <img src="Diet.png" alt="Vyakula vya Kupunguza Presha">
+    <div class="blog-content">
+        <h2>Vyakula vya Kupunguza Presha</h2>
+        <p>Presha ya damu inaweza kudhibitiwa kwa kula vyakula sahihi. Hapa kuna vyakula vinavyosaidia kupunguza presha:</p>
+        <a href="https://afyaplans.afyatechtz.com/presha/vyakula-vya-mtu-mwenye-presha-ya-kupanda/" class="read-more">Soma Zaidi</a>
+    </div>
+</div>
+
+  <div class="blog-post">
+    <img src="Skin.png" alt="Njia za Kutunza Ngozi Yako">
+    <div class="blog-content">
+    <h2>Njia za Kutunza Ngozi Yako</h2>
+    <p>Afya ya ngozi ina umuhimu mkubwa kwa mwonekano na afya kwa ujumla. Njia bora za kuitunza ni kunywa maji kwa wingi, kula lishe yenye virutubisho, kutumia bidhaa sahihi za urembo, na kulinda ngozi dhidi ya madhara ya jua...</p>
+    <a href="https://ackyshine.com/afya/afya-me/jinsi-ya-kupunguza-hatari-za-magonjwa-ya-ngozi-kwa-wanaume" class="read-more" target="_blank">Soma Zaidi</a>
+</div>
+</div>
+  <div class="blog-post">
+    <img src="Mouth.png" alt="Njia za kutunza Afya ya mdomo">
+    <div class="blog-content">
+        <h2>Njia za kutunza Afya ya mdomo</h2>
+        <p>Afya ya mdomo ni muhimu kwa afya ya mwili kwa ujumla. Njia bora za kuitunza ni kupiga mswaki mara mbili kwa siku, kutumia maji ya kusukutua, kula vyakula vyenye virutubisho, na kuepuka tabia zinazoathiri afya ya meno na fizi...</p>
+        <a href="https://www.medicoverhospitals.in/sw/articles/tips-for-good-dental-health" class="read-more" target="_blank">Soma Zaidi</a>
+    </div>
+  </div>
+
+  <div class="blog-post">
+    <img src="Breast.png" alt="Njia za Kujikinga na Saratani ya Matiti">
+    <div class="blog-content">
+        <h2>Njia za Kujikinga na Saratani ya Matiti</h2>
+        <p>Saratani ya matiti ni moja ya magonjwa yanayoathiri wanawake kwa kiwango kikubwa duniani. Ugonjwa huu hutokea pale seli za matiti zinapoanza kukua kwa kasi isiyo ya kawaida, na kusababisha uvimbe au mabadiliko katika tishu za matiti...</p>
+        <a href="https://www.medicoverhospitals.in/sw/articles/breast-cancer" class="read-more" target="_blank">Soma Zaidi</a>
+    </div>
+  </div>
+
+  <div class="blog-post">
+    <img src="Hpv.png" alt="Je wajua Kuhusu Masundosundo?">
+    <div class="blog-content">
+        <h2>Je wajua kuhusu Masundosundo?<br><em>(Genital warts)</em></h2>
+        <p>Ni vinyama Laini vidogovidogo vinavyoota kwenye ngozi au utando Laini unaozunguka maeneo ya sehemu za siri, vinyama hivyo vinaweza kutokea kwenye uume, uke, mrija wa mkojo (urethra), maeneo yanayozunguka haja kubwa na sehemu mbalimbali za mwili...</p>
+        <a href="https://medikea.co.tz/blog/genital-warts-masundosundo-tiba-na-jinsi-ya-kujikinga" class="read-more" target="_blank">Soma Zaidi</a>
+    </div>
+  </div>
+
+  <div class="blog-post">
+    <img src="Period.png" alt="Je una matatizo ya kukosa hedhi?">
+    <div class="blog-content">
+        <h2>Je una matatizo ya kukosa hedhi?</h2>   
+        <p>Matatizo ya hedhi ni changamoto inayowakumba wanawake wengi na yanaweza kuathiri afya kwa ujumla. Baadhi ya matatizo haya ni pamoja na hedhi isiyo ya kawaida, maumivu makali wakati wa hedhi (dysmenorrhea), kutokwa na damu nyingi (menorrhagia), au kukosa hedhi kabisa (amenorrhea)...</p> 
+        <a href="https://www.medicoverhospitals.in/sw/symptoms/menstrual-disorders" class="read-more" target="_blank">Soma Zaidi</a>
+    </div>
+  </div>
+
+  <div class="blog-post">
+    <img src="Cervix.png" alt="Je Wajua Kuhusu Saratani ya Mlango wa Kizazi">
+    <div class="blog-content">
+        <h2>Je Wajua Kuhusu Saratani ya Mlango wa Kizazi</h2>
+        <p>Saratani ya mlango wa kizazi ni moja ya saratani zinazoathiri wanawake kwa kiwango kikubwa duniani. Ugonjwa huu husababishwa na maambukizi ya muda mrefu ya virusi vya HPV, ambavyo huathiri seli za mlango wa kizazi na kusababisha mabadiliko yasiyo ya kawaida...</p>
+        <a href="https://medikea.co.tz/blog/saratani-ya-shingo-ya-kizazi" class="read-more" target="_blank">Soma Zaidi</a>
+    </div>
+  </div>
+
+<div class="blog-post">
+   <img src="Tuber.png" alt="Njia za Kujikinga na Magonjwa ya Upumuaji">
+   <div class="blog-content">
+    <h2>Njia za Kujikinga na Magonjwa ya Upumuaji</h2>
+    <p>Magonjwa ya mfumo wa upumuaji yanaathiri uwezo wa mwili kuvuta na kutoa hewa, na yanaweza kuwa hatari ikiwa hayatatibiwa kwa wakati. Magonjwa kama pumu, nimonia, kifua kikuu, na COPD (ugonjwa sugu wa mapafu) husababisha matatizo ya kupumua, maumivu ya kifua, na kupungua kwa oksijeni mwilini...</p>
+    <a href="https://www.medicoverhospitals.in/sw/articles/respiratory-infections-from-common-colds-to-pneumonia" class="read-more" target="_blank">Soma Zaidi</a>
+   </div>
+</div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h1>JORDAN HEALTH SOLUTION</h1>
+            
+            <p>Tunatoa elimu ya Afya na tiba kwa kutumia chakula lishe kwa kushirikiana na wabia wetu<br>
+            kutoka marekani.<br>Tupigie tutakuhudumia wakati wowote ule na Ujikinge na upone kabisa.</p>
+
+            <div class="contact-section">
+                <h2>Contact</h2>
+                <div class="contact-info">
+                    <a href="tel:+255687770155">
+                        <i class="fas fa-phone"></i> +255 687 770 155
+                    </a>
+                    <a href="mailto:josephnyalusi73@gmail.com">
+                        <i class="fas fa-envelope"></i> josephnyalusi73@gmail.com
+                    </a>
+                </div>
+                
+                <div class="location-info">
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dodoma - Majengo Sokoni</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dar-es-Salaam</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Butembo - DRC Congo</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 Jordan Health. All Rights Reserved.</p>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/jordan_health_solution" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/+255687770155" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.facebook.com/Jordan_health_solution" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="Script.js"></script>
+</body>
+</html>

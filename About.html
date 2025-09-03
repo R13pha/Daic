@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuhusu Sisi | Jordan Health Solution</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('About.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .about-section {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-card h2 {
+            color: #667eea;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-card h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .about-card h3, .about-card h4, .about-card h5 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            text-align: center;
+        }
+
+        .about-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a5568;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-item i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            opacity: 0.9;
+            color: white;
+        }
+
+        .back-home {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .back-home a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .back-home a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .about-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .about-card h3, .about-card h4, .about-card h5 {
+                font-size: 1.3rem;
+            }
+
+            .about-card p {
+                font-size: 1rem;
+            }
+
+            .stat-item {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 class="main-heading">JORDAN HEALTH SOLUTION</h1>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>Kuhusu Sisi</h1>
+            <p>Jordan Health Solution - Tunatoa elimu ya Afya na tiba kwa kutumia chakula lishe</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-card">
+                <h2><i class="fas fa-heartbeat" style="margin-right: 1rem;"></i>TUNACHOKIFANYA</h2>
+                <h3>Lengo letu kuu ni kuhakikisha kila mtu anatumia chakula kama dawa na sio dawa kama chakula.</h3>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Watu Wengi</h3>
+                    <p>Wanaotaka kuimarisha afya yao</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Kinga ya Mwili</h3>
+                    <p>Kuboresha mfumo wa kinga</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-apple-alt"></i>
+                    <h3>Chakula Lishe</h3>
+                    <p>Kutumia lishe sahihi</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2><i class="fas fa-bullseye" style="margin-right: 1rem;"></i>WALENGWA WETU</h2>
+                <p><b>Kila mtu mwenye uhitaji wa kuitunza afya yake kwa kutumia chakula lishe. Watu wanaotaka kuimarisha kinga ya mwili, kuboresha mfumo wa mmeng'enyo wa chakula, kuzuia magonjwa kupitia lishe sahihi, na kuhakikisha mwili unapata virutubisho vinavyohitajika kwa afya njema na maisha marefu.</b></p>
+            </div>
+
+            <div class="about-card">
+                <h2><i class="fas fa-star" style="margin-right: 1rem;"></i>TUNACHOTAFUTA</h2>
+                <p><b>Tunajitahidi kutoa vyakula vya lishe vinavyosaidia kuboresha afya na mfumo mzima wa mwili. Malengo yetu ni kuhakikisha kila mtu anapata virutubisho sahihi vinavyosaidia mwili kufanya kazi kwa ufanisi bila kutegemea dawa za kemikali.</b></p>
+            </div>
+
+            <div class="back-home">
+                <a href="index.html">
+                    <i class="fas fa-home"></i>
+                    Rudi Nyumbani
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h1>JORDAN HEALTH SOLUTION</h1>
+            
+            <p>Tunatoa elimu ya Afya na tiba kwa kutumia chakula lishe kwa kushirikiana na wabia wetu<br>
+            kutoka marekani.<br>Tupigie tutakuhudumia wakati wowote ule na Ujikinge na upone kabisa.</p>
+
+            <div class="contact-section">
+                <h2>Contact</h2>
+                <div class="contact-info">
+                    <a href="tel:+255687770155">
+                        <i class="fas fa-phone"></i> +255 687 770 155
+                    </a>
+                    <a href="mailto:josephnyalusi73@gmail.com">
+                        <i class="fas fa-envelope"></i> josephnyalusi73@gmail.com
+                    </a>
+                </div>
+                
+                <div class="location-info">
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dodoma - Majengo Sokoni</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dar-es-Salaam</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Butembo - DRC Congo</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 Jordan Health. All Rights Reserved.</p>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/jordan_health_solution" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/+255687770155" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.facebook.com/Jordan_health_solution" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="Script.js"></script>
+</body>
+</html>

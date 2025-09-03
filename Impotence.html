@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upungufu wa Nguvu za Kiume - Jordan Health Solution</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+        
+        .content-section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .content-section h3, .content-section h4, .content-section h5, .content-section h6 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            text-align: center;
+        }
+        
+        .content-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 1rem;
+        }
+        
+        .content-section ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .content-section li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        
+        .testimonials-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .testimonial-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card:hover .testimonial-img {
+            transform: scale(1.05);
+        }
+        
+        .testimonial-text {
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-author {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .delivery-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .delivery-section h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .delivery-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .delivery-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .delivery-item p {
+            color: white;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .price-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .price-section h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .price-info {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .cta-section h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .back-button {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 1rem auto;
+                display: inline-flex;
+            }
+            
+            .page-header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content-container {
+                padding: 0 1rem;
+            }
+            
+            .content-section {
+                padding: 1.5rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .delivery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="Second.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Rudi Nyuma
+    </a>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>UPUNGUFU WA NGUVU ZA KIUME</h1>
+        <p>Upungufu wa Nguvu za Kiume: Sababu, Dalili, Madhara na Tiba</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-container">
+        <!-- Definition Section -->
+        <div class="content-section">
+            <h2><i class="fas fa-info-circle" style="margin-right: 1rem;"></i>Ufafanuzi</h2>
+            <p><strong>Upungufu wa nguvu za kiume (Erectile Dysfunction - ED):</strong><br>
+            Ni hali inayomfanya mwanaume kushindwa kufikia au kudumisha uume wake kuwa mgumu vya kutosha kwa ajili ya tendo la ndoa.</p>
+        </div>
+
+        <!-- Causes Section -->
+        <div class="content-section">
+            <h2><i class="fas fa-exclamation-triangle" style="margin-right: 1rem;"></i>Sababu za Upungufu wa Nguvu za Kiume</h2>
+            <ol>
+                <li><strong>Msongo wa mawazo na hofu</strong> - Stress hupunguza uwezo wa ubongo kuchochea homoni za tendo la ndoa.</li>
+                <li><strong>Matumizi ya pombe na sigara kupita kiasi</strong> - Huathiri mishipa ya damu na kushusha nguvu za kiume.</li>
+                <li><strong>Magonjwa sugu kama kisukari, shinikizo la damu, na magonjwa ya moyo</strong> - Huathiri mtiririko wa damu kuelekea uume.</li>
+                <li><strong>Upungufu wa testosterone</strong></li>
+                <li><strong>Matumizi ya dawa fulani</strong></li>
+            </ol>
+        </div>
+
+        <!-- Symptoms Section -->
+        <div class="content-section">
+            <h2><i class="fas fa-stethoscope" style="margin-right: 1rem;"></i>Dalili za Upungufu wa Nguvu za Kiume</h2>
+            <ol>
+                <li><strong>Kupoteza hamu ya tendo la ndoa</strong> – Mwanaume hupoteza kabisa hamasa ya kushiriki tendo la ndoa.</li>
+                <li><strong>Kukosa nguvu au uchovu kupita kiasi</strong> - Mwanaume huhisi kuchoka mara kwa mara bila sababu ya msingi.</li>
+                <li><strong>Kushindwa kusimamisha au kudumu kwa muda mfupi</strong> – Uume hushindwa kusimama au unalala mapema.</li>
+            </ol>
+        </div>
+
+        <!-- Effects Section -->
+        <div class="content-section">
+            <h2><i class="fas fa-heart-broken" style="margin-right: 1rem;"></i>Madhara ya Upungufu wa Nguvu za Kiume</h2>
+            <ol>
+                <li><strong>Migogoro ya ndoa na mahusiano</strong> – Mpenzi au mke huanza kuhisi kutotoshelezwa kihisia na kimwili.</li>
+                <li><strong>Kujiona duni au kukosa kujiamini</strong> – Husababisha matatizo ya kisaikolojia na kukosa furaha ya maisha.</li>
+                <li><strong>Msongo wa mawazo na unyogovu</strong> – Huleta huzuni ya kudumu na hata kuathiri utendaji kazini au kijamii.</li>
+            </ol>
+        </div>
+
+        <!-- Treatment Section -->
+        <div class="content-section">
+            <h2><i class="fas fa-leaf" style="margin-right: 1rem;"></i>Tiba Asilia ya Nguvu za Kiume kutoka Jordan Health Solutions</h2>
+            <p>Tunakushauri kutumia bidhaa bora zinazouzwa na Jordan Health Solution ambazo ni za Asili kabisa zinazofanya kazi zifuatazo:</p>
+            <ol>
+                <li><strong>Huchochea uzalishaji wa Homoni za Kiume na Kuimarisha Nguvu za kiume za Asili.</strong></li>
+                <li><strong>Huongeza stamina, nguvu za mwili na kuimarisha msukumo wa damu kwenye Uume.</strong></li>
+                <li><strong>Huimarisha Afya ya Tezi dume na mtiririko mzuri wa mkojo, Kusaidia Nguvu za kiume.</strong></li>
+                <li><strong>Husaidia kuongeza hamu ya Tendo la ndoa, Kuboresha uzalishaji wa mbegu za Kiume na kuimarisha mfumo wa homoni.</strong></li>
+            </ol>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="testimonials-section">
+            <h2><i class="fas fa-star" style="margin-right: 1rem;"></i>Ushuhuda wa Wateja Wetu</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <img src="Shuhuda1.jpg" alt="Mteja 1" class="testimonial-img">
+                    <p class="testimonial-text">"Nilikuwa na tatizo la nguvu za kiume, baada ya kutumia bidhaa zenu nimepona kabisa. Asanteni sana!"</p>
+                    <p class="testimonial-author">— Juma, Dar es Salaam</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="Shuhuda2.jpg" alt="Mteja 2" class="testimonial-img">
+                    <p class="testimonial-text">"Huduma yenu ni bora na bidhaa ni za asili. Nimefurahia matokeo!"</p>
+                    <p class="testimonial-author">— Hamisi, Arusha</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="Shuhuda3.jpg" alt="Mteja 3" class="testimonial-img">
+                    <p class="testimonial-text">"Nimejirudia na sasa nina furaha kwenye ndoa yangu. Nashukuru Jordan Health."</p>
+                    <p class="testimonial-author">— Musa, Mwanza</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="Shuhuda4.jpg" alt="Mteja 4" class="testimonial-img">
+                    <p class="testimonial-text">"Huduma yenu ni ya haraka na ushauri wenu umenisaidia sana."</p>
+                    <p class="testimonial-author">— John, Mbeya</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="Shuhuda5.jpg" alt="Mteja 5" class="testimonial-img">
+                    <p class="testimonial-text">"Niliogopa kujaribu, lakini sasa najiamini tena. Asanteni kwa kunisaidia."</p>
+                    <p class="testimonial-author">— Salum, Dodoma</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="Shuhuda6.jpg" alt="Mteja 6" class="testimonial-img">
+                    <p class="testimonial-text">"Nimeona mabadiliko ndani ya wiki mbili tu. Nashauri wengine wasisite kuwasiliana nanyi."</p>
+                    <p class="testimonial-author">— Peter, Morogoro</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Price Section -->
+        <div class="price-section">
+            <h3><i class="fas fa-tag" style="margin-right: 1rem;"></i>Bei na Huduma</h3>
+            <div class="price-info">
+                <p><strong>💰 Bei: Tsh 289,000/= kwa Package</strong></p>
+                <p><strong>🚚 Usafiri ni BURE popote Tanzania</strong></p>
+            </div>
+        </div>
+
+        <!-- Delivery Section -->
+        <div class="delivery-section">
+            <h3><i class="fas fa-shipping-fast" style="margin-right: 1rem;"></i>Baadhi ya Bidhaa Zilizosafirishwa Kwa Wateja Wetu Nchini</h3>
+            <div class="delivery-grid">
+                <div class="delivery-item">
+                    <img src="Trans.jpg" alt="Bidhaa Babati">
+                    <p>Babati</p>
+                </div>
+                <div class="delivery-item">
+                    <img src="Trans2.jpg" alt="Bidhaa Bujumbura">
+                    <p>Bujumbura</p>
+                </div>
+                <div class="delivery-item">
+                    <img src="Trans3.jpg" alt="Bidhaa Bukavu">
+                    <p>Bukavu</p>
+                </div>
+            </div>
+            <p><strong>Tuna hakikisha bidhaa zinakufikia salama na kwa wakati wowote, popote ulipo Tanzania! Jiunge na mamia ya wateja waliopokea huduma bora kutoka Jordan Health.</strong></p>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-info">
+            <h3><i class="fas fa-phone" style="margin-right: 1rem;"></i>Wasiliana Nasi</h3>
+            <p><strong>☎ Namba: 0687-770-155</strong></p>
+            <p><strong><a href="https://wa.me/2550658770155"><i class="fab fa-whatsapp"></i> Tuma ujumbe kupitia WhatsApp kwa namba 0658770155</a></strong></p>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h3><i class="fas fa-exclamation-triangle" style="margin-right: 1rem;"></i>USISUBIRI HALI IZIDI KUWA MBAYA!</h3>
+            <p><strong>Pata suluhisho la uhakika kwa Tatizo la nguvu za Kiume na ufurahie maisha ya mdoa kwa Kujiamini.<br>Wasiliana nasi sasa!</strong></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h1>JORDAN HEALTH SOLUTION</h1>
+            
+            <p>Tunatoa elimu ya Afya na tiba kwa kutumia chakula lishe kwa kushirikiana na wabia wetu<br>
+            kutoka marekani.<br>Tupigie tutakuhudumia wakati wowote ule na Ujikinge na upone kabisa.</p>
+
+            <div class="contact-section">
+                <h2>Contact</h2>
+                <div class="contact-info">
+                    <a href="tel:+255687770155">
+                        <i class="fas fa-phone"></i> +255 687 770 155
+                    </a>
+                    <a href="mailto:josephnyalusi73@gmail.com">
+                        <i class="fas fa-envelope"></i> josephnyalusi73@gmail.com
+                    </a>
+                </div>
+                
+                <div class="location-info">
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dodoma - Majengo Sokoni</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Dar-es-Salaam</strong>
+                    </div>
+                    <div class="location-item">
+                        <span class="material-icons">location_on</span>
+                        <strong>Butembo - DRC Congo</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 Jordan Health. All Rights Reserved.</p>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/jordan_health_solution" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/+255687770155" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.facebook.com/Jordan_health_solution" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="Script.js"></script>
+</body>
+</html> 
